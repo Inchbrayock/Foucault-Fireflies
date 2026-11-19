@@ -68,7 +68,7 @@ if __name__ == "__main__":
 
         if x0 == 0.05 or x0 == 1.5 or x0 == 1.9:
             x_list_norm = [x / x0 for x in x_list]
-            plt.plot(t_list, x_list_norm, label="$x_0$ = " + str(x0) + " m ($T$ = " + str(round(T, 3)) + " s)")
+            plt.plot(t_list, x_list_norm, label=r"$x_0$ = " + str(x0) + r" m ($T$ = " + str(round(T, 3)) + " s)")
 
     # Plot normalized x(t)
     plt.xlim(0, 12.5)
