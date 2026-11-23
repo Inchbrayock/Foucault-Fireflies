@@ -43,6 +43,8 @@ def F(t, V):
     eq[1] = -(x/(L*L))*term - (gamma/m)*vx
     eq[2] = vy
     eq[3] = -(y/(L*L))*term - (gamma/m)*vy
+    #eq[1] = -(x/(L*L))*term - (gamma/m)*abs(vx)*vx
+    #eq[3] = -(y/(L*L))*term - (gamma/m)*abs(vy)*vy
 
     return eq
 
@@ -72,13 +74,13 @@ if __name__ == "__main__":
 
     # Plot normalized x(t)
     plt.xlim(0, 12.5)
-    plt.xlabel(r"$t$ (s)", fontsize=12)
-    plt.ylabel(r"$x(t) / x_0$", fontsize=12)
-    plt.title(r"Normalized $x(t)$ for $L = 2$ m", fontsize=12)
-    plt.legend(fontsize=9)
+    plt.xlabel(r"$t$ (s)", fontsize=14)
+    plt.ylabel(r"$x(t) / x_0$", fontsize=14)
+    plt.title(r"Normalized $x(t)$ for $L = 2$ m", fontsize=15)
+    plt.legend(fontsize=13, loc= "best")
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    plt.savefig("q3_normalized_x.pdf")
+    #plt.savefig("q3_normalized_x.pdf")
     plt.show()
 
     # Test different amplitudes for L = 67 m
@@ -110,11 +112,11 @@ if __name__ == "__main__":
     plt.plot(np.degrees(theta_theory), T_theory, "k-", label="Perturbation theory")
     plt.plot(theta_list_2, T_ratio_list_2, "o", label=r"Simulation ($L = 2$ m)")
     plt.plot(theta_list_67, T_ratio_list_67, "s", label=r"Simulation ($L = 67$ m)")
-    plt.xlabel(r"Initial angle $\theta_0$ (deg)", fontsize=12)
-    plt.ylabel(r"Period ratio $T / T_0$", fontsize=12)
-    plt.title("Period growth with oscillation amplitude", fontsize=12)
-    plt.legend(fontsize=9)
+    plt.xlabel(r"Initial angle $\theta_0$ (deg)", fontsize=14)
+    plt.ylabel(r"Period ratio $T / T_0$", fontsize=14)
+    plt.title("Period growth with oscillation amplitude", fontsize=15)
+    plt.legend(fontsize=13, loc= "best")
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    plt.savefig("q3_period_growth.pdf")
+    #plt.savefig("q3_period_growth.pdf")
     plt.show()
