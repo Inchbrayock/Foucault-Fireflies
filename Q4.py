@@ -43,6 +43,8 @@ def F(t, V):
     eq[1] = -(x/(L*L))*term - (gamma/m)*vx
     eq[2] = vy
     eq[3] = -(y/(L*L))*term - (gamma/m)*vy
+    #eq[1] = -(x/(L*L))*term - (gamma/m)*abs(vx)*vx
+    #eq[3] = -(y/(L*L))*term - (gamma/m)*abs(vy)*vy
 
     return eq
 
@@ -60,14 +62,14 @@ if __name__ == "__main__":
         plt.plot(x_list, y_list, label=r"$V_0$ = " + str(V0))
 
     # Plot x, y trajectory for L = 2 m
-    plt.xlabel(r"$x$ (m)", fontsize=12)
-    plt.ylabel(r"$y$ (m)", fontsize=12)
-    plt.title(r"Trajectory $(x, y)$ for $L = 2$ m", fontsize=12)
+    plt.xlabel(r"$x$ (m)", fontsize=14)
+    plt.ylabel(r"$y$ (m)", fontsize=14)
+    plt.title(r"Trajectory $(x, y)$ for $L = 2$ m", fontsize=15)
     plt.axis("equal")
-    plt.legend(fontsize=9)
+    plt.legend(fontsize=13, loc="best")
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    plt.savefig("q4_trajectory_L2.pdf")
+    #plt.savefig("q4_trajectory_L2.pdf")
     plt.show()
 
     # Run for L = 67 m
@@ -84,12 +86,12 @@ if __name__ == "__main__":
         plt.plot(x_list, y_list, label=r"$V_0$ = " + str(V0))
 
     # Plot x, y trajectory for L = 67 m
-    plt.xlabel(r"$x$ (m)", fontsize=12)
-    plt.ylabel(r"$y$ (m)", fontsize=12)
-    plt.title(r"Trajectory $(x, y)$ for $L = 67$ m", fontsize=12)
+    plt.xlabel(r"$x$ (m)", fontsize=14)
+    plt.ylabel(r"$y$ (m)", fontsize=14)
+    plt.title(r"Trajectory $(x, y)$ for $L = 67$ m", fontsize=15)
     plt.axis("equal")
-    plt.legend(fontsize=9)
+    plt.legend(fontsize=13,loc="best")
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    plt.savefig("q4_trajectory_L67.pdf")
+    #plt.savefig("q4_trajectory_L67.pdf")
     plt.show()
