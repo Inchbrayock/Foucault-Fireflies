@@ -2,9 +2,9 @@
 Program to solve the system of equations (3) for large amplitudes
 
 dx/dt  = vx
-dvx/dt = -(x/L^2)*((L^2*(vx^2+vy^2)-(x*vy-y*vx)^2)/(L^2-x^2-y^2))-(g/L^2)*x*(L^2-x^2-y^2)^(1/2)-(gamma/m)*vx
+dvx/dt = -(x/L^2)*((L^2*(vx^2+vy^2)-(x*vy-y*vx)^2)/(L^2-x^2-y^2))-(g/L^2)*x*(L^2-x^2-y^2)^(1/2)-(gamma/m)*|vx|*vx
 dy/dt  = vy
-dvy/dt = -(y/L^2)*((L^2*(vx^2+vy^2)-(x*vy-y*vx)^2)/(L^2-x^2-y^2))-(g/L^2)*y*(L^2-x^2-y^2)^(1/2)-(gamma/m)*vy
+dvy/dt = -(y/L^2)*((L^2*(vx^2+vy^2)-(x*vy-y*vx)^2)/(L^2-x^2-y^2))-(g/L^2)*y*(L^2-x^2-y^2)^(1/2)-(gamma/m)*|vy|*vy
 """
 
 import numpy as np
@@ -40,11 +40,9 @@ def F(t, V):
     term = (L*L*(vx*vx + vy*vy) - ang*ang)/z2 + g*np.sqrt(z2)
 
     eq[0] = vx
-    eq[1] = -(x/(L*L))*term - (gamma/m)*vx
+    eq[1] = -(x/(L*L))*term - (gamma/m)*abs(vx)*vx
     eq[2] = vy
-    eq[3] = -(y/(L*L))*term - (gamma/m)*vy
-    #eq[1] = -(x/(L*L))*term - (gamma/m)*abs(vx)*vx
-    #eq[3] = -(y/(L*L))*term - (gamma/m)*abs(vy)*vy
+    eq[3] = -(y/(L*L))*term - (gamma/m)*abs(vy)*vy
 
     return eq
 
@@ -74,13 +72,13 @@ if __name__ == "__main__":
 
     # Plot normalized x(t)
     plt.xlim(0, 12.5)
-    plt.xlabel(r"$t$ (s)", fontsize=14)
-    plt.ylabel(r"$x(t) / x_0$", fontsize=14)
-    plt.title(r"Normalized $x(t)$ for $L = 2$ m", fontsize=15)
-    plt.legend(fontsize=13, loc= "best")
+    plt.xlabel(r"$t$ (s)", fontsize=12)
+    plt.ylabel(r"$x(t) / x_0$", fontsize=12)
+    plt.title(r"Normalized $x(t)$ for $L = 2$ m", fontsize=12)
+    plt.legend(fontsize=9)
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    #plt.savefig("q3_normalized_x.pdf")
+    plt.savefig("q3_normalized_x.pdf")
     plt.show()
 
     # Test different amplitudes for L = 67 m
@@ -112,11 +110,11 @@ if __name__ == "__main__":
     plt.plot(np.degrees(theta_theory), T_theory, "k-", label="Perturbation theory")
     plt.plot(theta_list_2, T_ratio_list_2, "o", label=r"Simulation ($L = 2$ m)")
     plt.plot(theta_list_67, T_ratio_list_67, "s", label=r"Simulation ($L = 67$ m)")
-    plt.xlabel(r"Initial angle $\theta_0$ (deg)", fontsize=14)
-    plt.ylabel(r"Period ratio $T / T_0$", fontsize=14)
-    plt.title("Period growth with oscillation amplitude", fontsize=15)
-    plt.legend(fontsize=13, loc= "best")
+    plt.xlabel(r"Initial angle $\theta_0$ (deg)", fontsize=12)
+    plt.ylabel(r"Period ratio $T / T_0$", fontsize=12)
+    plt.title("Period growth with oscillation amplitude", fontsize=12)
+    plt.legend(fontsize=9)
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    #plt.savefig("q3_period_growth.pdf")
+    plt.savefig("q3_period_growth.pdf")
     plt.show()
