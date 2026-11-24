@@ -2,9 +2,9 @@
 Program to solve the system of equations (3) for different initial conditions
 
 dx/dt  = vx
-dvx/dt = -(x/L^2)*((L^2*(vx^2+vy^2)-(x*vy-y*vx)^2)/(L^2-x^2-y^2))-(g/L^2)*x*(L^2-x^2-y^2)^(1/2)-(gamma/m)*vx
+dvx/dt = -(x/L^2)*((L^2*(vx^2+vy^2)-(x*vy-y*vx)^2)/(L^2-x^2-y^2))-(g/L^2)*x*(L^2-x^2-y^2)^(1/2)-(gamma/m)*|vx|*vx
 dy/dt  = vy
-dvy/dt = -(y/L^2)*((L^2*(vx^2+vy^2)-(x*vy-y*vx)^2)/(L^2-x^2-y^2))-(g/L^2)*y*(L^2-x^2-y^2)^(1/2)-(gamma/m)*vy
+dvy/dt = -(y/L^2)*((L^2*(vx^2+vy^2)-(x*vy-y*vx)^2)/(L^2-x^2-y^2))-(g/L^2)*y*(L^2-x^2-y^2)^(1/2)-(gamma/m)*|vy|*vy
 """
 
 import numpy as np
@@ -40,11 +40,9 @@ def F(t, V):
     term = (L*L*(vx*vx + vy*vy) - ang*ang)/z2 + g*np.sqrt(z2)
 
     eq[0] = vx
-    eq[1] = -(x/(L*L))*term - (gamma/m)*vx
+    eq[1] = -(x/(L*L))*term - (gamma/m)*abs(vx)*vx
     eq[2] = vy
-    eq[3] = -(y/(L*L))*term - (gamma/m)*vy
-    #eq[1] = -(x/(L*L))*term - (gamma/m)*abs(vx)*vx
-    #eq[3] = -(y/(L*L))*term - (gamma/m)*abs(vy)*vy
+    eq[3] = -(y/(L*L))*term - (gamma/m)*abs(vy)*vy
 
     return eq
 
@@ -62,14 +60,14 @@ if __name__ == "__main__":
         plt.plot(x_list, y_list, label=r"$V_0$ = " + str(V0))
 
     # Plot x, y trajectory for L = 2 m
-    plt.xlabel(r"$x$ (m)", fontsize=14)
-    plt.ylabel(r"$y$ (m)", fontsize=14)
-    plt.title(r"Trajectory $(x, y)$ for $L = 2$ m", fontsize=15)
+    plt.xlabel(r"$x$ (m)", fontsize=12)
+    plt.ylabel(r"$y$ (m)", fontsize=12)
+    plt.title(r"Trajectory $(x, y)$ for $L = 2$ m", fontsize=12)
     plt.axis("equal")
-    plt.legend(fontsize=13, loc="best")
+    plt.legend(fontsize=9)
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    #plt.savefig("q4_trajectory_L2.pdf")
+    plt.savefig("q4_trajectory_L2.pdf")
     plt.show()
 
     # Run for L = 67 m
@@ -86,12 +84,12 @@ if __name__ == "__main__":
         plt.plot(x_list, y_list, label=r"$V_0$ = " + str(V0))
 
     # Plot x, y trajectory for L = 67 m
-    plt.xlabel(r"$x$ (m)", fontsize=14)
-    plt.ylabel(r"$y$ (m)", fontsize=14)
-    plt.title(r"Trajectory $(x, y)$ for $L = 67$ m", fontsize=15)
+    plt.xlabel(r"$x$ (m)", fontsize=12)
+    plt.ylabel(r"$y$ (m)", fontsize=12)
+    plt.title(r"Trajectory $(x, y)$ for $L = 67$ m", fontsize=12)
     plt.axis("equal")
-    plt.legend(fontsize=13,loc="best")
+    plt.legend(fontsize=9)
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    #plt.savefig("q4_trajectory_L67.pdf")
+    plt.savefig("q4_trajectory_L67.pdf")
     plt.show()
