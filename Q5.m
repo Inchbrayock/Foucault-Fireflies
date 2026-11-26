@@ -43,7 +43,7 @@ ampl = vecnorm(position-[EQx,0],2,2);
 hold on
 plot(tspanhrs, (thetadifference))
 end
-xlabel('$\theta$ (radians)','interpreter','latex');
+ylabel('$\theta$ (radians)','interpreter','latex');
 xlabel('$t$ (hours)','interpreter','latex');
 lgd = legend('North Pole','Paris','Mexico City','Equator','location','best');
 title('Angle of oscillation of the Foucault Pendulum at different latitudes')
