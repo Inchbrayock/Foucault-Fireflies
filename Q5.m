@@ -42,6 +42,7 @@ thetadifference = thetas - thetas(1);
 ampl = vecnorm(position-[EQx,0],2,2);
 hold on
 plot(tspanhrs, (thetadifference))
+grid on
 end
 ylabel('$\theta$ (radians)','interpreter','latex');
 xlabel('$t$ (hours)','interpreter','latex');
