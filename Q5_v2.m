@@ -1,5 +1,7 @@
 % The characteristics of the pendulum
-colat = 0.7181;
+colats = [0.7181,0,1.2316,pi/2];
+for i = 1:length(colats)
+colat = colats(i)
 L = 67;
 RE = 6378137;
 omega = 2*pi/86400;
@@ -8,16 +10,19 @@ fric = 0;
 m = 28;
 parameters = [colat,L,RE,omega,g,fric,m];
 
+
+x_eq = (L * omega^2 * RE * cos(colat) * sin(colat)) / g;
+
+
 % The inital conditions of the pendulum
-r0 = [3;0;0;0];
-oscillations = 1000;
+r0 = [3+x_eq;0;0;0];
+oscillations = 25000;
 tspan = [0, oscillations * sqrt(L/g)*2*pi];
 options = odeset('reltol',1e-11,'abstol',1e-11);
 [t, solution] = ode113(@(t,r) foucault(t, r, parameters), tspan, r0, options);
 position = solution(:,[1,3]);
 
 % Shift x to the true equilibrium position before finding peaks
-x_eq = (L * omega^2 * RE * cos(colat) * sin(colat)) / g;
 x_centered = solution(:,1) - x_eq;
 y = solution(:,3);
 
@@ -32,13 +37,29 @@ t_pks = t(loc);
 pr_theory = -omega*cos(colat)*t_pks;
 
 % Plot comparison in hours and degrees
+if i == 1;
 figure;
 plot(t_pks/3600, rad2deg(pr_num), 'b', 'LineWidth', 1.5); hold on;
 plot(t_pks/3600, rad2deg(pr_theory), 'r--', 'LineWidth', 1.5);
 xlabel('Time (hours)');
 ylabel('Precession Angle (degrees)');
 legend('Numerical (Eq. 4)', 'Analytical Prediction');
+xlim([0,100])
 grid on;
+hold off
+figure
+plot(t_pks/3600, ones(length(t_pks),1)*(-360), 'b--', 'LineWidth', 0.75); hold on;
+end
+
+pr_num = (2*angles)/2;
+plot(t_pks/3600, unwrap(rad2deg(pr_num)), 'LineWidth', 1.5);
+end
+xlim([0,100]);
+xlabel('Time (hours)');
+ylabel('Precession Angle (degrees)');
+legend('One full revolution','Paris','North Pole','Mexico City','Equator','Location','best');
+grid on;
+
 
 % The function takes a vector r of the form (x,vx,y,vy) and returns the derivative
 function R = foucault(~, r, params)
