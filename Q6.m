@@ -58,7 +58,7 @@ function R = foucault(~, r, params)
   Eqx = 2*omega*cos(colat)*vy + omega^2*RE*cos(colat)*sin(colat) - fric/m*abs(vx)*vx;
   Eqy = -2*omega*sin(colat)*vz - 2*omega*cos(colat)*vx - fric/m*abs(vy)*vy;
   Eqz = 2*omega*sin(colat)*vy - g - fric/m*abs(vz)*vz;
-  R(2) = (1/(L^2+x^2+y^2))*(Eqx*(L^2+y^2-x^2)-2*Eqy*x*y-Eqz*x*z+(x/z^2)*((vx*y-vy*x)^2-L^2*(vx^2+vy^2)));
-  R(4) = (1/(L^2+x^2+y^2))*(Eqy*(L^2+x^2-y^2)-2*Eqx*x*y-Eqz*y*z+(y/z^2)*((vx*y-vy*x)^2-L^2*(vx^2+vy^2)));
+  R(2) = (1/L^2)*(Eqx*(L^2-x^2)-Eqy*x*y-Eqz*x*z+(x/z^2)*((vx*y-vy*x)^2-L^2*(vx^2+vy^2)));
+  R(4) = (1/L^2)*(Eqy*(L^2-y^2)-Eqx*x*y-Eqz*y*z+(y/z^2)*((vx*y-vy*x)^2-L^2*(vx^2+vy^2)));
 end
 
