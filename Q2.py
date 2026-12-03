@@ -32,7 +32,6 @@ m = 28.0
 R = 0.09
 goL = g/L        # g/L where L is the length of the pendulum
 gamma = 0.0      # friction parameter
-mass = 1.0        # mass
 V0 = [1,0,0,0] # the initial condition [x0,vx0,y0,vy0]
 dt = 0.001
 fig_dt = 0.01
@@ -55,9 +54,9 @@ def F(t,V):
     y  = V[2]
     vy = V[3]
     eq[0] = vx
-    eq[1] = -goL*x-(gamma/mass)*vx*abs(vx)
+    eq[1] = -goL*x-(gamma/m)*vx*abs(vx)
     eq[2] = vy
-    eq[3] = -goL*y-(gamma/mass)*vy*abs(vy)
+    eq[3] = -goL*y-(gamma/m)*vy*abs(vy)
     
     return eq
 
@@ -94,11 +93,11 @@ if __name__ == "__main__":
       ax.plot([v[0] for v in V_list], [v[2] for v in V_list],
               label=r"$\gamma=0$")
 
-      gamma = 0.1
+      gamma = 0.25
       t_list, V_list = ODE_RK4.runge_kutta_2nd_order_system(
           F, V0_case, t0, t_end, dt, fig_dt)
       ax.plot([v[0] for v in V_list], [v[2] for v in V_list],
-              "--", label=rf"$\gamma={0.1}$")
+              "--", label=rf"$\gamma={0.25}$")
 
       ax.plot(V0_case[0], V0_case[2], "go", label="Start")
       ax.set_title(name)
