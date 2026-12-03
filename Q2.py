@@ -24,13 +24,13 @@ omega = np.sqrt(goL)            # small-angle angular frequency (rad/s)
 t0 = 0                          # start time (s)
 t_end = 10*2*np.pi/omega        # end time: 10 periods (s)
 
-#####################################################
+###################################################################################
 # The function describing the right hand side of the equation
 # dV/dt = F(t,V)
 # where V is a vector containing the current position (x,y) and corresponding
 # speeds (vx,vy) of the pendulum in the order (x, vx, y, vy)
 # It returns the right hand side of the equation
-####################################################
+###################################################################################
 def F(t,V):
     eq = np.array([0,0,0,0], dtype=float)
     x  = V[0]
@@ -46,10 +46,10 @@ def F(t,V):
 
 if __name__ == "__main__":
 
-    #################################################################
+    ###################################################################################
     # 1D oscillation test (x=1, y=0, vx=vy=0, gamma=0)
     # Compare RK4 solution with exact cos(omega*t) and period
-    #################################################################
+    ###################################################################################
     t_list, V_list = ODE_RK4.runge_kutta_2nd_order_system(F, V0, t0, t_end, dt, fig_dt)
 
     x_list = [val[0] for val in V_list]
@@ -71,10 +71,10 @@ if __name__ == "__main__":
     t_list_min = [val[0] for val in min_list]
     print("T=", ODE_RK4.period(t_list_min))
 
-    #################################################################
+    ###################################################################################
     # 2D motion trajectories (line, circle, ellipse)
     # Compare frictionless (gamma=0) and damped (gamma=0.25) motion
-    #################################################################
+    ###################################################################################
     plt.rcParams.update({
         "font.size": 7,
         "axes.labelsize": 8,
