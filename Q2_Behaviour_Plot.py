@@ -41,9 +41,9 @@ def F(t,V):
     y  = V[2]
     vy = V[3]
     eq[0] = vx
-    eq[1] = -goL*x-gamma*vx*vx
+    eq[1] = -goL*x-(gamma/m)*vx*vx
     eq[2] = vy
-    eq[3] = -goL*y-gamma*vy*vy
+    eq[3] = -goL*y-(gamma/m)*vy*vy
     
     return eq
 
