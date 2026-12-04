@@ -61,6 +61,8 @@ if __name__ == "__main__":
     plt.plot(t_list, exact_values, "--", label="Exact")
     plt.xlabel(r"$t$ (s)", fontsize=20)
     plt.ylabel(r"$x(t)$ (m)", fontsize=20)
+    plt.xticks(fontsize=18)
+    plt.yticks(fontsize=18)
     plt.tight_layout(rect=[0.02, 0, 0.98, 1], pad=0.5)
     plt.legend(loc="lower left")
     plt.savefig("x_of_t.pdf")
