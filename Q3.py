@@ -50,7 +50,7 @@ if __name__ == "__main__":
 
     # Test different amplitudes for L = 2 m
     T0_2 = 2 * np.pi * np.sqrt(L / g)
-    x0_list_2 = [0.05, 0.4, 0.8, 1.2, 1.5, 1.75, 1.9]
+    x0_list_2 = [0.05, 0.4, 0.8, 1, 1.2, 1.5, 1.75, 1.9]
     theta_list_2 = []
     T_ratio_list_2 = []
 
@@ -72,10 +72,12 @@ if __name__ == "__main__":
 
     # Plot normalized x(t)
     plt.xlim(0, 12.5)
-    plt.xlabel(r"$t$ (s)", fontsize=12)
-    plt.ylabel(r"$x(t) / x_0$", fontsize=12)
-    plt.title(r"Normalized $x(t)$ for $L = 2$ m", fontsize=12)
-    plt.legend(fontsize=9)
+    plt.xlabel(r"$t$ (s)", fontsize=18)
+    plt.ylabel(r"$x(t) / x_0$", fontsize=18)
+    plt.xticks(fontsize=18)
+    plt.yticks(fontsize=18)
+    plt.title(r"Normalized $x(t)$ for $L = 2$ m", fontsize=18)
+    plt.legend(fontsize=14)
     plt.grid(alpha=0.3)
     plt.tight_layout()
     plt.savefig("q3_normalized_x.pdf")
@@ -110,10 +112,12 @@ if __name__ == "__main__":
     plt.plot(np.degrees(theta_theory), T_theory, "k-", label="Perturbation theory")
     plt.plot(theta_list_2, T_ratio_list_2, "o", label=r"Simulation ($L = 2$ m)")
     plt.plot(theta_list_67, T_ratio_list_67, "s", label=r"Simulation ($L = 67$ m)")
-    plt.xlabel(r"Initial angle $\theta_0$ (deg)", fontsize=12)
-    plt.ylabel(r"Period ratio $T / T_0$", fontsize=12)
-    plt.title("Period growth with oscillation amplitude", fontsize=12)
-    plt.legend(fontsize=9)
+    plt.xlabel(r"Initial angle $\theta_0$ (deg)", fontsize=18)
+    plt.ylabel(r"Period ratio $T / T_0$", fontsize=18)
+    plt.xticks(fontsize=18)
+    plt.yticks(fontsize=18)
+    plt.title("Period growth with oscillation amplitude", fontsize=18)
+    plt.legend(fontsize=14)
     plt.grid(alpha=0.3)
     plt.tight_layout()
     plt.savefig("q3_period_growth.pdf")
