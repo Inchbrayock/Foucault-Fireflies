@@ -59,7 +59,7 @@ xlim([0,100]);
 xlabel('Time (hours)');
 set(gca, fontsize=18);
 ylabel('Precession Angle (degrees)');
-legend('One full revolution','Paris','North Pole','Mexico City','Equator','Location','best');
+legend('One full revolution','Paris','North Pole','Mexico City','Equator','Location','southwest');
 grid on;
 
 
