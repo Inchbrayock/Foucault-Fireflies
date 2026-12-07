@@ -14,7 +14,7 @@ for i = 1:length(colats)
     x_eq = (L * omega^2 * RE * cos(colat) * sin(colat)) / g;
 
 
-    % The inital conditions of the pendulum
+    % The initial conditions of the pendulum
     r0 = [3+x_eq;0;0;0];
     oscillations = 25000;
     tspan = [0, oscillations * sqrt(L/g)*2*pi];
@@ -39,25 +39,25 @@ for i = 1:length(colats)
     % Plot comparison in hours and degrees
     if i == 1
         figure;
-        plot(t_pks/3600, rad2deg(pr_num), Color = '#1f77b4', LineWidth = 2); hold on;
-        plot(t_pks/3600, rad2deg(pr_theory), '--', Color = '#ff7f0e' , LineWidth = 2);
+        plot(t_pks/3600, rad2deg(pr_num), Color = '#1f77b4', LineWidth = 5); hold on;
+        plot(t_pks/3600, rad2deg(pr_theory), '--', Color = '#ff7f0e' , LineWidth = 5);
         xlabel('Time (hours)');
         ylabel('Precession Angle (degrees)');
         legend('Numerical (Eq. 4)', 'Analytical Prediction');
         xlim([0,100]);
-        set(gca, fontsize=18);
+        set(gca, fontsize=20);
         grid on;
         hold off;
         figure;
-        plot(t_pks/3600, ones(length(t_pks),1)*(-360), '--', Color = '#1f77b4', LineWidth = 2); hold on;
+        plot(t_pks/3600, ones(length(t_pks),1)*(-360), '--', Color = '#1f77b4', LineWidth = 4); hold on;
     end
 
     pr_num = (2*angles)/2;
-    plot(t_pks/3600, unwrap(rad2deg(pr_num)), 'LineWidth', 2);
+    plot(t_pks/3600, unwrap(rad2deg(pr_num)), 'LineWidth', 4);
 end
 xlim([0,100]);
 xlabel('Time (hours)');
-set(gca, fontsize=18);
+set(gca, fontsize=20);
 ylabel('Precession Angle (degrees)');
 legend('One full revolution','Paris','North Pole','Mexico City','Equator','Location','southwest');
 grid on;
