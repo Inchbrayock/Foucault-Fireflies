@@ -57,15 +57,15 @@ if __name__ == "__main__":
 
     # Plot x(t)
     plt.figure()
-    plt.plot(t_list, x_list, label="RK4")
-    plt.plot(t_list, exact_values, "--", label="Exact")
+    plt.plot(t_list, x_list, label="RK4", linewidth=5)
+    plt.plot(t_list, exact_values, "--", label="Exact", linewidth=4.5)
     plt.xlabel(r"$t$ (s)", fontsize=20)
     plt.ylabel(r"$x(t)$ (m)", fontsize=20)
     plt.xticks(fontsize=18)
     plt.yticks(fontsize=18)
     plt.tight_layout(rect=[0.02, 0, 0.98, 1], pad=0.5)
-    plt.legend(loc="lower left")
-    plt.savefig("x_of_t.pdf")
+    plt.legend(loc="lower left",fontsize=16)
+    plt.savefig("q2_x_of_t.pdf")
     plt.show()
 
     # Print the average value of a period of oscillation
@@ -85,7 +85,7 @@ if __name__ == "__main__":
         "ytick.labelsize": 7,
         "legend.fontsize": 6,
         "axes.linewidth": 0.8,
-        "lines.linewidth": 1.0,
+        "lines.linewidth": 0.75,
     })
 
     cases = {
@@ -126,5 +126,5 @@ if __name__ == "__main__":
                   frameon=False, handlelength=1.2, columnspacing=0.8)
 
     plt.tight_layout(rect=[0, 0.1, 1, 1])
-    plt.savefig("trajectories_friction.pdf", bbox_inches="tight")
+    plt.savefig("q2_trajectories_friction.pdf", bbox_inches="tight")
     plt.show()
