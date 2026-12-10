@@ -17,7 +17,7 @@ L = 67.0                        # length of the pendulum (m)
 m = 28.0                        # mass of the pendulum (kg)
 goL = g/L                       # g/L ratio (s^-2)
 gamma = 0.0                     # friction parameter (kg/m)
-V0 = [1,0,0,0]                  # initial condition [x0, vx0, y0, vy0] (m, m/s, m, m/s)
+V0 = [1, 0, 0, 0]               # initial condition [x0, vx0, y0, vy0] (m, m/s, m, m/s)
 dt = 0.001                      # integration time step (s)
 fig_dt = 0.01                   # time step for saved data (s)
 omega = np.sqrt(goL)            # small-angle angular frequency (rad/s)
@@ -31,16 +31,16 @@ t_end = 10*2*np.pi/omega        # end time: 10 periods (s)
 # speeds (vx,vy) of the pendulum in the order (x, vx, y, vy)
 # It returns the right hand side of the equation
 ###################################################################################
-def F(t,V):
-    eq = np.array([0,0,0,0], dtype=float)
+def F(t, V):
+    eq = np.array([0, 0, 0, 0], dtype=float)
     x  = V[0]
     vx = V[1]
     y  = V[2]
     vy = V[3]
     eq[0] = vx
-    eq[1] = -goL*x-(gamma/m)*vx*abs(vx)
+    eq[1] = -goL*x - (gamma/m)*vx*abs(vx)
     eq[2] = vy
-    eq[3] = -goL*y-(gamma/m)*vy*abs(vy)
+    eq[3] = -goL*y - (gamma/m)*vy*abs(vy)
 
     return eq
 
@@ -64,12 +64,12 @@ if __name__ == "__main__":
     plt.xticks(fontsize=18)
     plt.yticks(fontsize=18)
     plt.tight_layout(rect=[0.02, 0, 0.98, 1], pad=0.5)
-    plt.legend(loc="lower left",fontsize=16)
+    plt.legend(loc="lower left", fontsize=16)
     plt.savefig("q2_x_of_t.pdf")
     plt.show()
 
     # Print the average value of a period of oscillation
-    min_list, max_list = ODE_RK4.get_min_max(t_list, x_list)
+    min_list, _ = ODE_RK4.get_min_max(t_list, x_list)
     t_list_min = [val[0] for val in min_list]
     print("T=", ODE_RK4.period(t_list_min))
 
