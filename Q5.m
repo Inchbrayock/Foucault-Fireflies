@@ -1,5 +1,7 @@
-% The characteristics of the pendulum
+% Co-latitudes for Paris, North Pole, Mexico City, and Equator (rad)
 colats = [0.7181, 0, 1.2316, pi/2];
+
+% The characteristics of the pendulum
 L = 67;
 RE = 6378137;
 omega = 2*pi/86400;
@@ -13,6 +15,7 @@ options = odeset('reltol', 1e-11, 'abstol', 1e-11);
 for i = 1:length(colats)
     colat = colats(i);
     parameters = [colat, L, RE, omega, g, fric, m];
+    % Equilibrium position due to centrifugal force
     x_eq = (L*omega^2*RE*cos(colat)*sin(colat))/g;
 
     % The initial conditions of the pendulum
@@ -27,6 +30,7 @@ for i = 1:length(colats)
     dist = sqrt(x_centered.^2 + y.^2);
     [~, loc] = findpeaks(dist);
 
+    % Compute precession angle
     angles = mod(atan2(y(loc), x_centered(loc)), pi);
     angles(angles > pi/2) = angles(angles > pi/2) - pi;
     pr_num = unwrap(2*angles)/2;
@@ -46,6 +50,7 @@ for i = 1:length(colats)
         set(gca, FontSize = 20);
         grid on;
 
+        % Plot precession for all locations
         figure;
         plot(t_hours, ones(length(t_pks), 1)*(-360), '--', Color = '#1f77b4', LineWidth = 4); hold on;
     end
