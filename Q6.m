@@ -1,5 +1,7 @@
-% The characteristics of the pendulum
+% Co-latitude of Paris (rad)
 colat = 0.7181;
+
+% The characteristics of the pendulum (with air drag for R = 0.09 m)
 L = 67;
 RE = 6378137;
 omega = 2*pi/86400;
@@ -8,6 +10,7 @@ fric = 0.25*pi*0.09^2;
 m = 28;
 parameters = [colat, L, RE, omega, g, fric, m];
 
+% Equilibrium position due to centrifugal force
 x_eq = (L*omega^2*RE*cos(colat)*sin(colat))/g;
 
 % The initial conditions of the pendulum
