@@ -59,7 +59,7 @@ if __name__ == "__main__":
         V0 = [x0, 0, 0, 0]
         t_list, V_list = ODE_RK4.runge_kutta_2nd_order_system(F, V0, t0, t_end, dt, fig_dt)
         x_list = [val[0] for val in V_list]
-        min_list, max_list = ODE_RK4.get_min_max(t_list, x_list)
+        _, max_list = ODE_RK4.get_min_max(t_list, x_list)
         t_list_max = [val[0] for val in max_list]
         T = ODE_RK4.period(t_list_max)
         theta_list_2.append(np.degrees(np.arcsin(x0 / L)))
@@ -97,7 +97,7 @@ if __name__ == "__main__":
         V0 = [x0, 0, 0, 0]
         t_list, V_list = ODE_RK4.runge_kutta_2nd_order_system(F, V0, t0, t_end, dt, fig_dt)
         x_list = [val[0] for val in V_list]
-        min_list, max_list = ODE_RK4.get_min_max(t_list, x_list)
+        _, max_list = ODE_RK4.get_min_max(t_list, x_list)
         t_list_max = [val[0] for val in max_list]
         T = ODE_RK4.period(t_list_max)
         theta_list_67.append(np.degrees(np.arcsin(x0 / L)))
