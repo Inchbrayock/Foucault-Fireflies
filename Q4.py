@@ -58,9 +58,9 @@ if __name__ == "__main__":
         x_list = [val[0] for val in V_list]
         y_list = [val[2] for val in V_list]
         if V0[1] == 0:
-            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$ = $\dot{x}$ = $\dot{y}$ = 0")
+            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$=0, $\dot{x}$=$\dot{y}=0$")
         else:
-            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$ = 0, $\dot{x}$ = $\dot{y}$ = 0.1")
+            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$= 0, $\dot{x}$=$\dot{y}$=0.1")
             
     # Plot x, y trajectory for L = 2 m
     plt.xlabel(r"$x$ (m)", fontsize=18)
@@ -87,9 +87,9 @@ if __name__ == "__main__":
         x_list = [val[0] for val in V_list]
         y_list = [val[2] for val in V_list]
         if V0[1] == 0:
-            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$ = $\dot{x}$ = $\dot{y}$ = 0")
+            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$=0, $\dot{x}$=$\dot{y}=0$")
         else:
-            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$ = 0, $\dot{x}$ = $\dot{y}$ = 0.1") 
+            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$= 0, $\dot{x}$=$\dot{y}$=0.1")    
 
     # Plot x, y trajectory for L = 67 m
     plt.xlabel(r"$x$ (m)", fontsize=18)
@@ -103,3 +103,4 @@ if __name__ == "__main__":
     plt.tight_layout()
     plt.savefig("q4_trajectory_L67.pdf")
     plt.show()
+
