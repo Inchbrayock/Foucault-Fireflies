@@ -70,17 +70,17 @@ if __name__ == "__main__":
             x_list_norm = [x / x0 for x in x_list]
             plt.plot(t_list, x_list_norm, label=r"$x_0$ = " + str(x0) + r" m ($T$ = " + str(round(T, 3)) + " s)")
 
-    # Plot normalized x(t)
+    # Plot normalised x(t)
     plt.xlim(0, 12.5)
     plt.xlabel(r"$t$ (s)", fontsize=18)
     plt.ylabel(r"$x(t) / x_0$", fontsize=18)
     plt.xticks(fontsize=18)
     plt.yticks(fontsize=18)
-    plt.title(r"Normalized $x(t)$ for $L = 2$ m", fontsize=18)
+    plt.title(r"Normalised $x(t)$ for $L = 2$ m", fontsize=18)
     plt.legend(fontsize=14)
     plt.grid(alpha=0.3)
     plt.tight_layout()
-    plt.savefig("q3_normalized_x.pdf")
+    plt.savefig("q3_normalised_x.pdf")
     plt.show()
 
     # Test different amplitudes for L = 67 m
