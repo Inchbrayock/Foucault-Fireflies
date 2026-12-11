@@ -57,8 +57,11 @@ if __name__ == "__main__":
         t_list, V_list = ODE_RK4.runge_kutta_2nd_order_system(F, V0, t0, t_end, dt, fig_dt)
         x_list = [val[0] for val in V_list]
         y_list = [val[2] for val in V_list]
-        plt.plot(x_list, y_list, label=r"$V_0$ = " + str(V0))
-
+        if V0[1] == 0:
+            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$=$\dot{x}$=$\dot{y}=0$")
+        else:
+            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$= 0.1, $\dot{x}$=0, $\dot{y}$=0.1")
+            
     # Plot x, y trajectory for L = 2 m
     plt.xlabel(r"$x$ (m)", fontsize=18)
     plt.ylabel(r"$y$ (m)", fontsize=18)
@@ -83,7 +86,10 @@ if __name__ == "__main__":
         t_list, V_list = ODE_RK4.runge_kutta_2nd_order_system(F, V0, t0, t_end, dt, fig_dt)
         x_list = [val[0] for val in V_list]
         y_list = [val[2] for val in V_list]
-        plt.plot(x_list, y_list, label=r"$V_0$ = " + str(V0))
+        if V0[1] == 0:
+            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$=$\dot{x}$=$\dot{y}=0$")
+        else:
+            plt.plot(x_list, y_list, label=r"$x$ = 1, $y$= 0.1, $\dot{x}$=0, $\dot{y}$=0.1")     
 
     # Plot x, y trajectory for L = 67 m
     plt.xlabel(r"$x$ (m)", fontsize=18)
