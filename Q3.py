@@ -109,7 +109,7 @@ if __name__ == "__main__":
     T_theory = 1 + (1/16)*theta_theory**2 + (11/3072)*theta_theory**4 + (173/737280)*theta_theory**6
 
     plt.figure()
-    plt.plot(np.degrees(theta_theory), T_theory, "k-", label="Perturbation theory")
+    plt.plot(np.degrees(theta_theory), T_theory, "k-", label="Series expansion")
     plt.plot(theta_list_2, T_ratio_list_2, "o", label=r"Simulation ($L = 2$ m)")
     plt.plot(theta_list_67, T_ratio_list_67, "s", label=r"Simulation ($L = 67$ m)")
     plt.xlabel(r"Initial angle $\theta_0$ (deg)", fontsize=18)
